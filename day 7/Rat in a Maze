@@ -1,0 +1,66 @@
+Question - 5 
+Rat in a Maze 
+Find if it reaches to the End or not (return True/False)
+public class Main
+{
+    public static boolean ratInMaze(int[][] maze, int n, int m, int row, int col) {
+        // blocked cells 
+        if(row >= n || col >= m || maze[row][col] == 1){
+            return false;
+        }
+        // base condition 
+        if(row == n - 1 && col == m - 1){
+            return true;
+        }
+        // moving right / down
+        return ratInMaze(maze, n, m, row, col + 1) || ratInMaze(maze, n, m, row + 1, col);
+    }
+    
+	public static void main(String[] args) {
+		int[][] maze = {
+		    {0,0,0,0},
+		    {0,1,0,0},
+		    {0,1,1,0},
+		    {0,0,0,1}
+		};
+		System.out.println(ratInMaze(maze, maze.length, maze[0].length, 0,0));
+	}
+}
+
+
+
+Count Number of ways:
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int[][] maze = {
+            {0, 0, 0, 0},
+            {0, 1, 0, 0},
+            {0, 1, 0, 0},
+            {0, 0, 0, 0}
+        };
+      
+
+        System.out.println(canReachEnd(maze, 0, 0));
+    }
+
+    public static int canReachEnd(int[][] maze, int r, int c) {
+        int rows = maze.length;
+        int cols = maze[0].length;
+
+     
+        if (r >= rows || c >= cols || maze[r][c] == 1) {
+            return 0;
+        }
+        if (r == rows - 1 && c == cols - 1) {
+            return 1;
+        }
+        int right= canReachEnd(maze, r, c + 1);
+       int down= canReachEnd(maze, r + 1, c);
+       return right+down;
+       
+    }
+}
+
+
