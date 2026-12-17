@@ -1,0 +1,14 @@
+Question - 1
+Binary String without consecutive One's
+GFG
+class Solution {
+    int countStrings(int n) {
+        // code here
+        //if(n == 0) return 1;
+        if(n == 1) return 2;
+        if(n == 2) return 3;
+        
+        return countStrings(n - 1) + countStrings(n - 2);
+        
+    }
+}
