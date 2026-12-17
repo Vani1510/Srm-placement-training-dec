@@ -1,0 +1,34 @@
+Question - 4
+Combination sum 
+LeetCode 39 
+class Solution {
+    public static void recursiveFunc(int[] candidates, int target, int index, List<List<Integer>> ans,
+            List<Integer> subList) {
+        // base condition 
+
+        if (target == 0) {
+            ans.add(new ArrayList<>(subList));
+            return;
+        }
+
+        if (index == candidates.length || target < 0) {
+            return;
+        }
+
+        // choice diagram 
+        // pick the first data u r standing on 
+        subList.add(candidates[index]);
+        // subtract it value from target and keep doing this thing
+        recursiveFunc(candidates, target - candidates[index], index, ans, subList);
+        // then backtrack to check other possibility
+        subList.remove(subList.size() - 1);
+        // move to the next index
+        recursiveFunc(candidates, target, index + 1, ans, subList);
+    }
+
+    public List<List<Integer>> combinationSum(int[] candidates, int target) {
+        List<List<Integer>> ans = new ArrayList<>();
+        recursiveFunc(candidates, target, 0, ans, new ArrayList<>());
+        return ans;
+    }
+}
